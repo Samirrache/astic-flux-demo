@@ -1,0 +1,1 @@
+const theme=document.querySelector('#theme');document.body.classList.toggle('dark',localStorage.getItem('astic-demo-theme')==='dark');theme.onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('astic-demo-theme',document.body.classList.contains('dark')?'dark':'light')};
