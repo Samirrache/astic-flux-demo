@@ -26,3 +26,7 @@ body.dark:not(.workspace) header{background:#162943}
 body.dark:not(.workspace) header .logo{background:white}
 @media(max-width:900px){.hero{min-height:290px;padding:45px 6%}.homebody{margin-top:0}.access{min-height:120px}.hours>strong,.hours span{border:0}.hours div{flex:auto}}
 @media(max-width:520px){body:not(.workspace) header .logo{width:220px}.access .ico{min-width:58px;height:58px}.access .ico svg{width:34px;height:34px}.hours{padding:16px}.hero h1{font-size:35px}footer{font-size:17px}}
+
+/* Photos validées : fichiers locaux, illustration de secours en cas d'absence. */
+.hero{background-image:linear-gradient(90deg,#102d50 0%,#102d50e6 25%,#102d5070 50%,transparent 78%),url('accueil.webp'),url('warehouse-demo.svg');background-size:cover,cover,auto 100%;background-position:center,right 55%,right center;background-repeat:no-repeat}
+.loginart{background-image:linear-gradient(90deg,#102d50c9,#102d5020),url('connexion.webp'),url('warehouse-demo.svg');background-size:cover,cover,auto 100%;background-position:center,center,center;background-repeat:no-repeat}
