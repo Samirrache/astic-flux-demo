@@ -1,0 +1,20 @@
+/* Identité graphique commune — référence fournisseur */
+:root{--af-navy:#061e49;--af-blue:#0968d8;--af-orange:#ff9000;--af-light:#eaf3ff}
+body.af-space:not(.dark){background:linear-gradient(135deg,#f3f8ff,#e2effd);color:#102d50}
+body.af-space aside{background:linear-gradient(145deg,#041c49 35%,#063c83 68%,#0875df 76%,#061d49 76.4%);color:white;border-radius:0;padding:18px 13px;gap:32px}
+body.af-space aside img{background:transparent!important;padding:0!important;width:100%!important;max-width:250px!important}
+body.af-space aside nav button,body.af-space aside nav a,body.af-space aside>a{font-size:16px;padding:14px 16px;border-radius:10px;color:white}
+body.af-space aside .active{background:linear-gradient(100deg,#0964da,#147fe8)!important;box-shadow:0 4px 12px #001c5a40}
+.af-signature{margin-top:auto;color:white;text-align:center;font-style:italic;font-weight:700;font-size:17px;line-height:1.45;padding:20px 4px 28px}
+.af-signature:before{content:'';display:block;height:86px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' fill='none' stroke='%2379b9ff' stroke-width='2'%3E%3Cpath d='M10 82V45L120 5 230 45V82ZM120 5V82M10 45L120 25 230 45M10 82H230M35 82V48H88V82M150 82V48H200V82M120 25V5'/%3E%3C/svg%3E");margin-bottom:14px}
+.af-signature:after{content:'';display:block;background:#ff9000;width:65px;height:4px;border-radius:3px;margin:15px auto 0}
+body.af-space .af-top{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:70px;padding:12px 24px;margin:0 0 22px;background:linear-gradient(110deg,#e7f2ff,#f9fcff);color:#061e49;box-shadow:0 3px 9px #1764c52a;border-bottom:1px solid #b9d5f1}
+body.af-space.dark .af-top{background:#162943;color:#e5edf8}
+.af-top strong{font-size:24px;letter-spacing:-.6px}.af-top .af-controls{display:flex;align-items:center;gap:14px}.af-top button{background:#082c68;color:white;border:0;border-radius:30px;padding:8px 16px;cursor:pointer}.af-top a{color:inherit;text-decoration:none}
+body.af-space .hero,body.af-space .af-banner{background:linear-gradient(90deg,#061e49 0%,#061e49d9 35%,transparent 80%),url('accueil.webp') right 55%/cover no-repeat,#164b80;color:white;border:0;border-radius:18px;padding:18px 26px;min-height:100px}
+body.af-space .hero p{color:white}body.af-space .hero h1:after{content:'';display:block;width:65px;height:4px;background:#ff9000;border-radius:4px;margin:8px 0}
+body.af-space .panel,body.af-space .card{border-radius:16px;box-shadow:0 4px 12px #1665a918}body.af-space th{background:#d3e6fb;color:#071e49}body.af-space .metric{border-radius:16px;box-shadow:0 3px 9px #1a65a91c}body.af-space:not(.dark) .metric{background:#e5f2ff}body.af-space:not(.dark) .metric:nth-child(2){background:#dff5e8}body.af-space:not(.dark) .metric:nth-child(3){background:#fff0d6}
+body.af-space .primary{background:#ff9000;color:white;border:0}
+body.af-space.af-admin{display:grid;grid-template-columns:19% minmax(0,1fr)}body.af-space.af-admin main{max-width:none;width:100%;margin:0;padding:0 22px 24px}body.af-space.af-admin h1{background:none;color:inherit;padding:0}body.af-space.af-admin .af-banner h1{color:white;margin:0}body.af-space.af-admin .panel{margin:18px 0}body.af-space.af-admin aside{display:flex;flex-direction:column}body.af-space.af-admin aside a{color:white;text-decoration:none}
+@media(min-width:901px){body.af-space.af-team{grid-template-columns:19% minmax(0,1fr)}body.af-space.af-direction{padding-left:19%}body.af-space.af-direction .side{inset:0 auto 0 0;width:19%}body.af-space.af-direction main{max-width:none}body.af-space.af-team aside,body.af-space.af-admin aside{position:sticky;top:0;height:100vh}}
+@media(max-width:900px){body.af-space.af-admin{display:block}body.af-space .af-signature{display:none}body.af-space .af-top{flex-wrap:wrap}body.af-space aside img{max-width:210px!important}}
