@@ -30,3 +30,25 @@ body.dark:not(.workspace) header .logo{background:white}
 /* Photos validées : fichiers locaux, illustration de secours en cas d'absence. */
 .hero{background-image:linear-gradient(90deg,#102d50 0%,#102d50e6 25%,#102d5070 50%,transparent 78%),url('accueil.webp'),url('warehouse-demo.svg');background-size:cover,cover,auto 100%;background-position:center,right 55%,right center;background-repeat:no-repeat}
 .loginart{background-image:linear-gradient(90deg,#102d50c9,#102d5020),url('connexion.webp'),url('warehouse-demo.svg');background-size:cover,cover,auto 100%;background-position:center,center,center;background-repeat:no-repeat}
+
+.supplier-workspace{grid-template-columns: minmax(230px,19vw) minmax(0,1fr)}
+.supplier-workspace aside{position:sticky;top:0;height:100vh;padding:18px 14px;background:linear-gradient(145deg,#041c49 35%,#063c83 68%,#0875df 76%,#061d49 76.4%);gap:34px}
+.supplier-workspace aside .logo{width:100%;padding:0;background:transparent;filter:drop-shadow(0 1px 2px #ffffff30)}
+.supplier-workspace nav button{display:flex;align-items:center;gap:17px;font-size:16px;padding:15px 16px;font-weight:550}
+.supplier-workspace nav svg,.space-title svg{width:25px;height:25px;flex-shrink:0}
+.supplier-workspace nav button.active{background:linear-gradient(100deg,#0964da,#147fe8);box-shadow:0 4px 12px #001c5a40}
+.supplier-workspace .signature{border:0;font-size:17px;font-weight:700;line-height:1.45;padding:10px 0 30px}
+.supplier-workspace .signature:before{content:'';display:block;height:90px;margin:0 auto 15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' fill='none' stroke='%2379b9ff' stroke-width='2'%3E%3Cpath d='M10 82V45L120 5 230 45V82ZM120 5V82M10 45L120 25 230 45M10 82H230M35 82V48H88V82M150 82V48H200V82M120 25V5'/%3E%3C/svg%3E")}
+.supplier-workspace .signature:after{content:'';display:block;width:60px;height:4px;background:#ff9b18;margin:15px auto;border-radius:4px}
+.supplier-workspace header{padding:12px 25px;min-height:70px;box-shadow:0 2px 9px #1764c525}
+.space-title{display:flex;align-items:center;gap:12px;font-size:22px;color:inherit}.space-title svg{color:#0864cc}
+.supplier-workspace .content{padding:18px;gap:15px}
+.supplier-workspace .banner{min-height:105px;background-image:linear-gradient(90deg,#061e49 0%,#061e49d9 35%,transparent 80%),url('accueil.webp'),url('warehouse-demo.svg');background-size:cover,cover,auto 100%;background-position:center,right 55%,right center;padding:15px 24px}
+.supplier-workspace .banner h1{font-size:clamp(22px,2.4vw,36px)}.supplier-workspace .banner h1:after{content:'';display:block;width:65px;height:4px;background:#ff9b18;margin:7px 0;border-radius:3px}.supplier-workspace .banner p{margin:0;font-size:15px}
+.supplier-workspace .orange{background:linear-gradient(110deg,#ff8b00,#ff9d16);color:white;white-space:nowrap}
+.supplier-workspace .order{background:#082c68;color:white;display:inline-block;white-space:normal}
+.supplier-workspace .metric{display:flex;align-items:center;gap:10px;border:1px solid #fff9;box-shadow:0 3px 9px #1a65a91c;font-size:12px;padding:12px 8px}
+.supplier-workspace .metric strong{font-size:28px;color:#0963c8}.supplier-workspace .metric:nth-child(2) strong{color:#128038}.supplier-workspace .metric:nth-child(3) strong{color:#e78c00}.supplier-workspace .metric:nth-child(4) strong{color:#d92525}.supplier-workspace .metric:nth-child(5) strong{color:#64748b}
+.metric-icon{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border-radius:50%;background:#ffffff90;font-size:25px;color:inherit}
+.supplier-workspace td,.supplier-workspace th{padding:11px 9px}.supplier-workspace td{font-size:13px}.supplier-workspace .panel{padding:17px;box-shadow:0 4px 12px #1665a918}.supplier-workspace .cal{gap:5px}.supplier-workspace .cal button{min-height:45px}.supplier-workspace .cal>small{text-align:center}.supplier-workspace .layout{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr)}
+@media(max-width:900px){.supplier-workspace{grid-template-columns:1fr}.supplier-workspace aside{position:static;height:auto;gap:12px}.supplier-workspace aside .logo{width:210px}.supplier-workspace .layout{grid-template-columns:1fr}.supplier-workspace .banner{flex-wrap:wrap}.supplier-workspace nav button{font-size:13px;padding:10px;gap:8px}.supplier-workspace header{flex-wrap:wrap}.supplier-workspace .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
