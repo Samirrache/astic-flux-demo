@@ -1,0 +1,52 @@
+name: Recette navigateur démonstration
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Installer Chromium
+        run: |
+          npm install --prefix /tmp/astic-browser playwright@1.58.2
+          /tmp/astic-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Tester les interfaces
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/astic-http.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('/tmp/astic-browser/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            const errors=[];
+            try {
+              for(const width of [390,1440]){
+                const ctx=await browser.newContext({viewport:{width,height:900}});
+                const page=await ctx.newPage();
+                page.on('pageerror',e=>errors.push(page.url()+': '+e.message));
+                const base='http://127.0.0.1:8765/';
+                for(const path of ['index.html','login.html?space=team','supplier.html','workspace.html','reservation.html#demo=smoke&order=CMD-TEST','tv.html','direction.html','admin.html#closures']){
+                  const response=await page.goto(base+path);
+                  assert.equal(response.status(),200,path);
+                  await page.waitForTimeout(300);
+                  console.log(width,path,await page.title());
+                }
+                await page.locator('#holidayToggle').click();
+                assert.equal(await page.locator('#holidayToggle').getAttribute('aria-checked'),'false');
+                await page.reload();
+                assert.equal(await page.locator('#holidayToggle').getAttribute('aria-checked'),'false');
+                await page.locator('#holidayToggle').click();
+                assert.equal(await page.locator('#holidayToggle').getAttribute('aria-checked'),'true');
+                await ctx.close();
+              }
+              assert.deepEqual(errors,[]);
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
