@@ -141,6 +141,22 @@ jobs:
                 assert.match(await page.locator('#reception').textContent(),/Vrac/);
                 const boxes=await page.locator('main section').evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));
                 assert.ok(boxes[1].x>boxes[0].x&&Math.abs(boxes[1].y-boxes[0].y)<2,'TV côte à côte');
+                await page.goto(base+'direction.html');
+                const number=async id=>Number((await page.locator(id).textContent()).replace(/[^0-9]/g,''));
+                assert.equal(await number('#total'),1804);
+                await page.locator('#period').selectOption('quarter');
+                assert.equal(await number('#total'),479);
+                await page.locator('#period').selectOption('month');
+                assert.equal(await number('#total'),142);
+                assert.equal(await page.locator('#monthly tr').count(),31);
+                assert.equal(await page.locator('#rdv .barcol').count(),31);
+                assert.equal(await page.locator('#monthly').locator('tr').evaluateAll(rs=>rs.reduce((sum,r)=>sum+Number(r.cells[1].textContent),0)),142);
+                await page.locator('#year').selectOption('2025');
+                assert.equal(await number('#total'),130);
+                await page.locator('#period').selectOption('custom');
+                await page.locator('#from').fill('2025-02-01');
+                await page.locator('#to').fill('2025-02-28');
+                assert.equal(await number('#total'),145);
                 await ctx.close();
               }
               assert.deepEqual(errors,[]);
