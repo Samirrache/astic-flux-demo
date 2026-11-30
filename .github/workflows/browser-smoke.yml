@@ -86,6 +86,37 @@ jobs:
                 await page.goto(base+'reservation.html'+invitation.hash);
                 assert.equal(await page.locator('#demoOrder').inputValue(),'CMD-FOURNISSEUR-TEST');
                 assert.equal(await page.locator('[name=cargo]').inputValue(),'mixed');
+                await page.goto(base+'workspace.html');
+                const testDay=await page.evaluate(()=>{const d=new Date();d.setDate(d.getDate()+14);while([0,6].includes(d.getDay()))d.setDate(d.getDate()+1);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')});
+                await page.evaluate(()=>{localStorage.setItem('astic-demo-holidays-enabled','false');localStorage.setItem('astic-demo-hours',JSON.stringify({receptionCapacity:1,outboundCapacity:1}))});
+                const create=async(kind,order)=>{
+                  await page.locator('#create').evaluate(d=>d.showModal());
+                  const f=page.locator('#createForm');
+                  await f.locator('[name=kind]').selectOption(kind);
+                  await f.locator('[name=order]').fill(order);
+                  await f.locator('[name=party]').fill('Entreprise fictive');
+                  if(kind!=='reception')await f.locator('[name=city]').fill('Lyon 69007');
+                  await f.locator('[name=day]').fill(testDay);
+                  await f.locator('[name=time]').fill('09:00');
+                  await f.locator('[name=cargo]').selectOption('pallets');
+                  await f.locator('[name=pallets]').fill('10');
+                  await f.locator('button[type=submit]').click();
+                };
+                await create('reception','CMD-REC-TEST');
+                await page.locator('#create').waitFor({state:'hidden'});
+                await create('reception','CMD-CONFLIT-TEST');
+                assert.match(await page.locator('#createError').textContent(),/Capacité maximale/);
+                await page.locator('#cancelCreate').click();
+                await create('affretement','CMD-AFF-TEST');
+                await page.locator('#create').waitFor({state:'hidden'});
+                const rdv=page.locator('#rows tr').filter({hasText:'CMD-AFF-TEST'});
+                await rdv.getByRole('button',{name:'Détails'}).click();
+                await page.locator('#operationStatus').selectOption('termine');
+                await page.locator('#operationForm').evaluate(f=>f.requestSubmit());
+                await page.locator('#details').waitFor({state:'hidden'});
+                assert.equal(await rdv.count(),0);
+                await page.locator('#history').click();
+                await rdv.waitFor({state:'visible'});
                 await ctx.close();
               }
               assert.deepEqual(errors,[]);
