@@ -157,6 +157,18 @@ jobs:
                 await page.locator('#from').fill('2025-02-01');
                 await page.locator('#to').fill('2025-02-28');
                 assert.equal(await number('#total'),145);
+                await page.goto(base+'direction.html?flow=affretement');
+                assert.equal(await number('#total'),894);
+                assert.ok(await page.locator('#outStats').evaluate(e=>e.classList.contains('active')));
+                assert.equal(await page.locator('#shares .share-row').count(),11);
+                assert.match(await page.locator('#comparison').textContent(),/%/);
+                assert.match(await page.locator('#loadMetrics').textContent(),/Palettes par rendez-vous/);
+                await page.locator('#period').selectOption('month');
+                assert.equal(await number('#total'),68);
+                assert.equal(await page.locator('#monthly tr').count(),31);
+                await page.locator('#inStats').click();
+                assert.equal(await number('#total'),1804);
+                assert.ok(await page.locator('#inStats').evaluate(e=>e.classList.contains('active')));
                 await ctx.close();
               }
               assert.deepEqual(errors,[]);
