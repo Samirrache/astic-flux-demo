@@ -136,7 +136,7 @@ jobs:
                 assert.equal(await page.locator('#affretement-count').textContent(),'16 RDV');
                 assert.equal(await page.locator('#reception tbody tr').count(),11);
                 assert.equal(await page.locator('#affretement tbody tr').count(),16);
-                assert.match(await page.locator('#clock').textContent(),/\\d{2}:\\d{2}:\\d{2}/);
+                assert.match(await page.locator('#clock').textContent(),/^[0-9]{2}:[0-9]{2}:[0-9]{2}$/);
                 assert.match(await page.locator('#affretement').textContent(),/Thomas/);
                 assert.match(await page.locator('#reception').textContent(),/Vrac/);
                 const boxes=await page.locator('main section').evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));
