@@ -68,6 +68,24 @@ jobs:
                 await page.locator('#cancelledPanel').waitFor({state:'visible'});
                 await page.reload();
                 await page.locator('#cancelledPanel').waitFor({state:'visible'});
+                await page.goto(base+'supplier.html');
+                await page.evaluate(()=>localStorage.setItem('astic-demo-invitationForm',JSON.stringify({days:'10'})));
+                await page.locator('#invite').click();
+                await page.locator('#form [name=order]').fill('CMD-FOURNISSEUR-TEST');
+                await page.locator('#form [name=kind]').selectOption('mixed');
+                await page.locator('#form [name=pallets]').fill('12');
+                await page.locator('#form [name=parcels]').fill('5');
+                await page.locator('#form').evaluate(f=>f.requestSubmit());
+                await page.locator('#url').waitFor({state:'visible'});
+                const invitation=new URL(await page.locator('#url').inputValue(),base);
+                const params=new URLSearchParams(invitation.hash.slice(1));
+                assert.equal(params.get('order'),'CMD-FOURNISSEUR-TEST');
+                assert.equal(params.get('cargo'),'mixed');
+                assert.equal(params.get('pallets'),'12');
+                assert.equal(params.get('parcels'),'5');
+                await page.goto(base+'reservation.html'+invitation.hash);
+                assert.equal(await page.locator('#demoOrder').inputValue(),'CMD-FOURNISSEUR-TEST');
+                assert.equal(await page.locator('[name=cargo]').inputValue(),'mixed');
                 await ctx.close();
               }
               assert.deepEqual(errors,[]);
